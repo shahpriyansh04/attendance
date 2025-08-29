@@ -49,3 +49,34 @@ export const empty = mutation({
     }
   },
 });
+
+export const emptyLastWeek = mutation({
+  args: {},
+  async handler(ctx, args) {
+    const data = await ctx.db.query("item").collect();
+    const today = new Date();
+    const lastWeek = new Date(today);
+    lastWeek.setDate(today.getDate() - 7);
+
+    for (const item of data) {
+      if (new Date(item.date) < lastWeek) {
+        await ctx.db.delete(item._id);
+      }
+    }
+  },
+});
+export const emptyBeforeDate = mutation({
+  args: {
+    targetDate: v.string(), // Accept the target date as a string argument
+  },
+  async handler(ctx, args) {
+    const data = await ctx.db.query("item").collect();
+    const targetDate = new Date(args.targetDate).getTime(); // Convert the target date to a timestamp
+
+    for (const item of data) {
+      if (item._creationTime < targetDate) {
+        await ctx.db.delete(item._id);
+      }
+    }
+  },
+});
