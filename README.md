@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Attendance
 
-## Getting Started
+Students who miss lectures for a college event can request attendance by picking those lectures on their own timetable, instead of writing each one out.
 
-First, run the development server:
+**[Demo](https://attendance-mu-gold.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## How it works
+
+1. Enter your name, SAP ID, roll number and the reason.
+2. Choose your division to load its timetable.
+3. Select the lectures you missed on the calendar.
+4. Submit. Each lecture is saved with its date, time, subject and faculty member.
+
+## Built with
+
+Next.js, TypeScript, Convex, React Big Calendar and Tailwind CSS.
+
+## Run it locally
+
+```sh
+npm install
+npx convex dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Convex asks you to create a project of your own. In a second terminal:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000.
 
-## Learn More
+## Use your own timetable
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The timetables are in [`TimetableI1.js`](TimetableI1.js), [`TimetableI2.js`](TimetableI2.js) and [`TimetableI3.js`](TimetableI3.js), one for each division. Faculty names are in [`src/app/page.tsx`](src/app/page.tsx).
